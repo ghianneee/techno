@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoMenLift</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- For icons -->
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a1a, #333); /* Dark gym-like background */
+            color: #fff; /* White text for contrast */
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .container {
+            background: linear-gradient(135deg, #2a2a2a, #444); /* Dark metallic gradient */
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            border: 2px solid #ff4500; /* Orange border like gym equipment */
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.7);
+            border-color: #e63900; /* Darker orange on hover */
+        }
+        .image-frame {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%; /* Ensures circular shape */
+            object-fit: cover; /* Maintains aspect ratio and covers the circle */
+            margin-bottom: 20px;
+            border: 3px solid #ff4500;
+            transition: border-color 0.3s;
+        }
+        .image-frame:hover {
+            border-color: #e63900;
+        }
+        .container h2 {
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #ccc;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #333;
+            color: #fff;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ff4500;
+        }
+        .button {
+            background: linear-gradient(135deg, #ff4500, #e63900);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 69, 0, 0.5);
+            width: 100%;
+            margin-top: 10px;
+        }
+        .button:hover {
+            background: linear-gradient(135deg, #e63900, #cc3300);
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(255, 69, 0, 0.7);
+        }
+        .toggle {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .toggle a {
+            color: #ff4500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .toggle a:hover {
+            color: #e63900;
+            text-decoration: underline;
+        }
+        .error {
+            color: #ff5722;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .health-tip {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #ccc;
+            font-style: italic;
+        }
+        /* Responsive breakpoints */
+        @media (max-width: 768px) { /* Tablets like iPads */
+            .container {
+                padding: 25px;
+                max-width: 350px;
+            }
+            .image-frame {
+                width: 80px;
+                height: 80px;
+            }
+        }
+        @media (max-width: 480px) { /* Mobile phones */
+            .container {
+                padding: 20px;
+                max-width: 300px;
+            }
+            .container h2 {
+                font-size: 24px;
+            }
+            .form-group input, .form-group select, .form-group textarea {
+                padding: 8px;
+                font-size: 14px;
+            }
+            .button {
+                padding: 10px;
+                font-size: 14px;
+            }
+            .health-tip {
+                font-size: 12px;
+            }
+            .image-frame {
+                width: 70px;
+                height: 70px;
+            }
+        }
+        @media (min-width: 769px) { /* Laptops and larger screens */
+            .container {
+                max-width: 400px;
+            }
+            .image-frame {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="login-container">
+        <img src="logo.png" alt="WomenLift Logo" class="image-frame"> <!-- Replace with your actual image path -->
+        <h2>WoMenLift</h2>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="login-email">Email:</label>
+                <input type="email" id="login-email" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password:</label>
+                <input type="password" id="login-password" required>
+            </div>
+            <button type="submit" class="button">Login</button>
+            <div class="error" id="login-error"></div>
+        </form>
+        <div class="toggle">
+            Don't have an account? <a onclick="showSignUp()">Sign Up</a>
+        </div>
+        <div class="health-tip">
+            "Stay active, stay healthy! Regular exercise boosts your mood and energy levels."
+        </div>
+    </div>
+
+    <div class="container" id="signup-container" style="display: none;">
+        <img src="logo.png" alt="WomenLift Logo" class="image-frame"> <!-- Replace with your actual image path -->
+        <h2>Create Account</h2>
+        <form id="signup-form">
+            <div class="form-group">
+                <label for="signup-email">Email:</label>
+                <input type="email" id="signup-email" required>
+            </div>
+            <div class="form-group">
+                <label for="signup-password">Password:</label>
+                <input type="password" id="signup-password" required>
+            </div>
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password:</label>
+                <input type="password" id="confirm-password" required>
+            </div>
+            <div class="form-group">
+                <label for="preferred-name">Preferred Name:</label>
+                <input type="text" id="preferred-name" required>
+            </div>
+            <div class="form-group">
+                <label for="age">Age:</label>
+                <input type="number" id="age" required>
+            </div>
+            <div class="form-group">
+                <label for="gender">Gender:</label>
+                <select id="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="height">Height (cm):</label>
+                <input type="number" id="height" required>
+            </div>
+            <div class="form-group">
+                <label for="weight">Weight (kg):</label>
+                <input type="number" id="weight" required>
+            </div>
+            <div class="form-group">
+                <label for="goals">Fitness Goals:</label>
+                <select id="goals" required>
+                    <option value="">Select Goal</option>
+                    <option value="lose-weight">Lose Weight</option>
+                    <option value="gain-muscle">Gain Muscle</option>
+                    <option value="improve-endurance">Improve Endurance</option>
+                    <option value="maintain">Maintain Fitness</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="activity-level">Activity Level:</label>
+                <select id="activity-level" required>
+                    <option value="">Select Level</option>
+                    <option value="sedentary">Sedentary</option>
+                    <option value="lightly-active">Lightly Active</option>
+                    <option value="moderately-active">Moderately Active</option>
+                    <option value="very-active">Very Active</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="medical-conditions">Medical Conditions (optional):</label>
+                <textarea id="medical-conditions"></textarea>
+            </div>
+            <button type="submit" class="button">Create Account</button>
+            <div class="error" id="signup-error"></div>
+        </form>
+        <div class="toggle">
+            Already have an account? <a onclick="showLogin()">Login</a>
+        </div>
+        <div class="health-tip">
+            "Nutrition and exercise go hand in hand for optimal health. Start your journey today!"
+        </div>
+    </div>
+
+    <script>
+        function showSignUp() {
+            document.getElementById('login-container').style.display = 'none';
+            document.getElementById('signup-container').style.display = 'block';
+        }
+
+        function showLogin() {
+            document.getElementById('signup-container').style.display = 'none';
+            document.getElementById('login-container').style.display = 'block';
+        }
+
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                window.location.href = 'techno.html'; // Redirect to home
+            } else {
+                document.getElementById('login-error').textContent = 'Invalid email or password.';
+            }
+        });
+
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const preferredName = document.getElementById('preferred-name').value;
+            const age = document.getElementById('age').value;
+            const gender = document.getElementById('gender').value;
+            const height = document.getElementById('height').value;
+            const weight = document.getElementById('weight').value;
+            const goals = document.getElementById('goals').value;
+            const activityLevel = document.getElementById('activity-level').value;
+            const medicalConditions = document.getElementById('medical-conditions').value;
+
+            if (password !== confirmPassword) {
+                document.getElementById('signup-error').textContent = 'Passwords do not match.';
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            if (users.find(u => u.email === email)) {
+                document.getElementById('signup-error').textContent = 'Email already exists.';
+                return;
+            }
+
+            const newUser = {
+                email,
+                password,
+                preferredName,
+                age,
+                gender,
+                height,
+                weight,
+                goals,
+                activityLevel,
+                medicalConditions
+            };
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            window.location.href = 'techno.html'; // Redirect to home page after account creation
+        });
+    </script>
+</body>
+</html>

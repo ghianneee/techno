@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoMenLift Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- For icons -->
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a1a, #333); /* Dark gym-like background */
+            color: #fff; /* White text for contrast */
+        }
+        header {
+            background: linear-gradient(135deg, #000, #333); /* Sleek black gradient */
+            color: #fff;
+            padding: 15px 20px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5); /* Stronger shadow for depth */
+            border-bottom: 3px solid #ff4500; /* Orange accent like gym equipment */
+        }
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7); /* Bold shadow for gym vibe */
+        }
+        .profile-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff4500, #e63900); /* Fiery orange gradient */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin: 20px auto 20px auto;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 69, 0, 0.5);
+            position: relative;
+        }
+        .profile-icon:hover {
+            background: linear-gradient(135deg, #e63900, #cc3300);
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(255, 69, 0, 0.7);
+        }
+        .profile-icon i {
+            font-size: 40px;
+            color: white;
+        }
+        .profile-icon input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .content {
+            flex: 1;
+            padding: 100px 20px 120px 20px;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section {
+            background: linear-gradient(135deg, #2a2a2a, #444); /* Dark metallic gradient */
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            border: 2px solid #ff4500; /* Orange border like gym equipment */
+            padding: 25px; /* Increased for laptops */
+            margin-bottom: 25px; /* Increased for laptops */
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.7);
+            border-color: #e63900; /* Darker orange on hover */
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .edit-button {
+            background: linear-gradient(135deg, #ff4500, #e63900);
+            color: white;
+            border: none;
+            padding: 12px 20px; /* Increased padding for more space */
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 69, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 20px; /* Added margin for more space */
+        }
+        .edit-button:hover {
+            background: linear-gradient(135deg, #e63900, #cc3300);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 69, 0, 0.4);
+        }
+        .edit-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(255, 69, 0, 0.3);
+        }
+        .edit-button i {
+            font-size: 16px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #ccc;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #333;
+            color: #fff;
+            transition: border-color 0.3s;
+        }
+        .form-group input:disabled, .form-group select:disabled, .form-group textarea:disabled {
+            background-color: #222;
+            cursor: not-allowed;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ff4500;
+        }
+        .toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .toggle label {
+            margin: 0;
+        }
+        .toggle input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+        }
+        .save-button {
+            background: linear-gradient(135deg, #ff4500, #e63900);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 69, 0, 0.5);
+            display: none; /* Hidden by default, shown when editing */
+        }
+        .save-button:hover {
+            background: linear-gradient(135deg, #e63900, #cc3300);
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(255, 69, 0, 0.7);
+        }
+        .signout-button {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(220, 53, 69, 0.5);
+            width: 100%;
+            margin-top: 20px;
+        }
+        .signout-button:hover {
+            background: linear-gradient(135deg, #c82333, #a71e2a);
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(220, 53, 69, 0.7);
+        }
+        .footer {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: linear-gradient(135deg, #000, #333);
+            border-top: 3px solid #ff4500;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.5);
+        }
+        .button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #ccc;
+            font-size: 12px;
+            padding: 5px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 80px;
+        }
+        .button:hover, .button.active {
+            color: #ff4500;
+            background-color: rgba(255, 69, 0, 0.1);
+            transform: scale(1.05);
+        }
+        .button i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        /* Responsive breakpoints */
+        @media (max-width: 1024px) { /* Laptops and larger tablets */
+            .section {
+                padding: 22px; /* Slightly smaller than desktop */
+                margin-bottom: 22px;
+            }
+            .edit-button {
+                padding: 10px 16px;
+                font-size: 13px;
+                margin-left: 15px;
+            }
+            .edit-button i {
+                font-size: 14px;
+            }
+            .profile-icon {
+                width: 70px;
+                height: 70px;
+            }
+            .profile-icon i {
+                font-size: 35px;
+            }
+        }
+        @media (max-width: 768px) { /* Tablets */
+            .section {
+                padding: 18px; /* Medium size for tablets */
+                margin-bottom: 18px;
+            }
+            .footer {
+                padding: 8px 0;
+            }
+            .button {
+                max-width: 60px;
+                padding: 6px;
+                font-size: 10px;
+            }
+            .button i {
+                font-size: 18px;
+            }
+            header h1 {
+                font-size: 24px;
+            }
+            .content {
+                padding: 120px 10px 100px 10px;
+            }
+            .edit-button {
+                padding: 8px 12px;
+                font-size: 12px;
+                margin-left: 10px;
+            }
+            .edit-button i {
+                font-size: 12px;
+            }
+            .profile-icon {
+                width: 60px;
+                height: 60px;
+            }
+            .profile-icon i {
+                font-size: 30px;
+            }
+        }
+        @media (max-width: 480px) { /* Small phones */
+            .section {
+                padding: 12px; /* Smaller for phones */
+                margin-bottom: 12px;
+            }
+            .footer {
+                padding: 6px 0;
+            }
+            .button {
+                max-width: 50px;
+                padding: 4px;
+                font-size: 9px;
+            }
+            .button i {
+                font-size: 16px;
+            }
+            header h1 {
+                font-size: 20px;
+            }
+            .content {
+                padding: 110px 5px 90px 5px;
+            }
+            .edit-button {
+                padding: 6px 10px;
+                font-size: 11px;
+                border-radius: 20px;
+                margin-left: 5px;
+            }
+            .edit-button i {
+                font-size: 11px;
+            }
+            .profile-icon {
+                width: 50px;
+                height: 50px;
+            }
+            .profile-icon i {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Settings</h1>
+    </header>
+    <div class="content">
+        <div class="profile-icon" onclick="document.getElementById('profile-pic').click()">
+            <i class="fas fa-user"></i>
+            <input type="file" id="profile-pic" accept="image/*" onchange="uploadProfilePic()">
+        </div>
+        <div class="section">
+            <div class="section-header">
+                <h2>Account Information</h2>
+                <button class="edit-button" onclick="toggleEdit('account')">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+            </div>
+            <div class="form-group">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" class="account-input" disabled>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" class="account-input" disabled>
+            </div>
+            <div class="form-group">
+                <label for="password">Change Password:</label>
+                <input type="password" id="password" class="account-input" disabled placeholder="Enter new password">
+            </div>
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password:</label>
+                <input type="password" id="confirm-password" class="account-input" disabled placeholder="Confirm new password">
+            </div>
+            <button class="save-button" id="save-account" onclick="saveAccount()">Save Changes</button>
+        </div>
+        <div class="section">
+            <div class="section-header">
+                <h2>Profile Information</h2>
+                <button class="edit-button" onclick="toggleEdit('profile')">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+            </div>
+            <div class="form-group">
+                <label for="age">Age:</label>
+                <input type="number" id="age" class="profile-input" disabled>
+            </div>
+            <div class="form-group">
+                <label for="gender">Gender:</label>
+                <select id="gender" class="profile-input" disabled>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="height">Height (cm):</label>
+                <input type="number" id="height" class="profile-input" disabled>
+            </div>
+            <div class="form-group">
+                <label for="weight">Weight (kg):</label>
+                <input type="number" id="weight" class="profile-input" disabled>
+            </div>
+            <div class="form-group">
+                <label for="goals">Fitness Goals:</label>
+                <select id="goals" class="profile-input" disabled>
+                    <option value="">Select Goal</option>
+                    <option value="lose-weight">Lose Weight</option>
+                    <option value="gain-muscle">Gain Muscle</option>
+                    <option value="improve-endurance">Improve Endurance</option>
+                    <option value="maintain">Maintain Fitness</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="activity-level">Activity Level:</label>
+                <select id="activity-level" class="profile-input" disabled>
+                    <option value="">Select Level</option>
+                    <option value="sedentary">Sedentary</option>
+                    <option value="lightly-active">Lightly Active</option>
+                    <option value="moderately-active">Moderately Active</option>
+                    <option value="very-active">Very Active</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="medical-conditions">Medical Conditions (optional):</label>
+                <textarea id="medical-conditions" class="profile-input" disabled></textarea>
+            </div>
+            <button class="save-button" id="save-profile" onclick="saveProfile()">Save Profile</button>
+        </div>
+        <div class="section">
+            <div class="section-header">
+                <h2>Website Settings</h2>
+                <button class="edit-button" onclick="toggleEdit('settings')">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+            </div>
+            <div class="form-group toggle">
+                <label for="notifications">Enable Notifications:</label>
+                <input type="checkbox" id="notifications" class="settings-input" disabled>
+            </div>
+            <div class="form-group">
+                <label for="language">Language:</label>
+                <select id="language" class="settings-input" disabled>
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="units">Units:</label>
+                <select id="units" class="settings-input" disabled>
+                    <option value="metric">Metric (kg, cm)</option>
+                    <option value="imperial">Imperial (lbs, ft)</option>
+                </select>
+            </div>
+            <button class="save-button" id="save-settings" onclick="saveSettings()">Save Settings</button>
+        </div>
+        <div class="section">
+            <a href="login.html"><button class="signout-button" onclick="signOut()">Sign Out</button></a>
+        </div>
+    </div>
+    <div class="footer">
+        <a href="techno.html" class="button">
+            <i class="fas fa-home"></i>
+            Home
+        </a>
+        <a href="planner.html" class="button">
+            <i class="fas fa-calendar-alt"></i>
+            Planner
+        </a>
+        <a href="pass.html" class="button">
+            <i class="fas fa-id-card"></i>
+            Pass
+        </a>
+        <a href="contact.html" class="button active">
+            <i class="fas fa-user-cog"></i>
+            Settings
+        </a>
+    </div>
+    <script>
+        function toggleEdit(section) {
+            const inputs = document.querySelectorAll(`.${section}-input`);
+            const saveButton = document.getElementById(`save-${section}`);
+            let isDisabled = inputs[0].disabled;
+
+            inputs.forEach(input => {
+                input.disabled = !isDisabled;
+            });
+
+            saveButton.style.display = isDisabled ? 'inline-block' : 'none';
+        }
+
+        function saveAccount() {
+            // Implement saving logic here
+            alert('Account information saved!');
+            toggleEdit('account');
+        }
+
+        function saveProfile() {
+            // Implement saving logic here
+            alert('Profile information saved!');
+            toggleEdit('profile');
+        }
+
+        function saveSettings() {
+            // Implement saving logic here
+            alert('Website settings saved!');
+            toggleEdit('settings');
+        }
+
+        function signOut() {
+            // Implement sign out logic here
+            alert('Signed out successfully!');
+        }
+
+        function uploadProfilePic() {
+            const fileInput = document.getElementById('profile-pic');
+            const file = fileInput.files[0];
+            if (file) {
+                alert(`Profile picture "${file.name}" uploaded!`);
+                // Implement actual upload logic here
+            }
+            fileInput.value = '';
+        }
+    </script>
+</body>
+</html>

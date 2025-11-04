@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoMenLift Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- For icons -->
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a1a, #333); /* Dark gym-like background */
+            color: #fff; /* White text for contrast */
+        }
+        header {
+            background: linear-gradient(135deg, #000, #333); /* Sleek black gradient */
+            color: #fff;
+            padding: 15px 20px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5); /* Stronger shadow for depth */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #ff4500; /* Orange accent like gym equipment */
+        }
+        .web-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff4500, #e63900); /* Fiery orange gradient */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 69, 0, 0.5);
+            flex-shrink: 0;
+            margin-right: 15px; /* Space between icon and title */
+            overflow: hidden; /* Ensure image fits within circle */
+        }
+        .web-icon:hover {
+            background: linear-gradient(135deg, #e63900, #cc3300);
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(255, 69, 0, 0.7);
+        }
+        .web-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensure image covers the circle without distortion */
+            border-radius: 50%; /* Make image circular */
+        }
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7); /* Bold shadow for gym vibe */
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .profile-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff4500, #e63900); /* Fiery orange gradient */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 69, 0, 0.5);
+            flex-shrink: 0;
+        }
+        .profile-icon:hover {
+            background: linear-gradient(135deg, #e63900, #cc3300);
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(255, 69, 0, 0.7);
+        }
+        .profile-icon i {
+            font-size: 25px;
+            color: white;
+        }
+        .content {
+            flex: 1;
+            padding: 100px 20px 120px 20px;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section {
+            background: linear-gradient(135deg, #2a2a2a, #444); /* Dark metallic gradient */
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            border: 2px solid #ff4500; /* Orange border like gym equipment */
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            padding-right: 60px; /* Add space for the icon to prevent overlap */
+        }
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.7);
+            border-color: #e63900; /* Darker orange on hover */
+        }
+        .section.bmi {
+            background: linear-gradient(135deg, #2a2a2a, #444);
+            border-left: 5px solid #4caf50; /* Green for BMI */
+        }
+        .section.bmi::before {
+            content: '\f24e'; /* Scale icon for BMI */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 40px;
+            color: #4caf50;
+            opacity: 0.5;
+        }
+        .section.workout-rec {
+            background: linear-gradient(135deg, #2a2a2a, #444);
+            border-left: 5px solid #ff9800; /* Gold for workout */
+        }
+        .section.workout-rec::before {
+            content: '\f44b'; /* Dumbbell icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 40px;
+            color: #ff9800;
+            opacity: 0.5;
+        }
+        .section.meal-rec {
+            background: linear-gradient(135deg, #2a2a2a, #444);
+            border-left: 5px solid #e91e63; /* Pink for meal */
+        }
+        .section.meal-rec::before {
+            content: '\f2e7'; /* Utensils icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 40px;
+            color: #e91e63;
+            opacity: 0.5;
+        }
+        .section.workout-plans {
+            background: linear-gradient(135deg, #2a2a2a, #444);
+            border-left: 5px solid #2196f3; /* Blue for workout plans */
+        }
+        .section.workout-plans::before {
+            content: '\f44b'; /* Dumbbell icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 40px;
+            color: #2196f3;
+            opacity: 0.5;
+        }
+        .section.meal-plans {
+            background: linear-gradient(135deg, #2a2a2a, #444);
+            border-left: 5px solid #9c27b0; /* Purple for meal plans */
+        }
+        .section.meal-plans::before {
+            content: '\f2e7'; /* Utensils icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 40px;
+            color: #9c27b0;
+            opacity: 0.5;
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            margin-right: 50px; /* Additional margin to avoid overlap with icon */
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #ccc;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #333;
+            color: #fff;
+        }
+        .calculate-button {
+            background: linear-gradient(135deg, #ff4500, #e63900);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 69, 0, 0.5);
+            width: 100%;
+        }
+        .calculate-button:hover {
+            background: linear-gradient(135deg, #e63900, #cc3300);
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(255, 69, 0, 0.7);
+        }
+        .bmi-result {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #333;
+            border-radius: 4px;
+            border: 1px solid #555;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .option {
+            background-color: #444;
+            border: 1px solid #555;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1 1 calc(50% - 10px);
+            text-align: center;
+            font-size: 14px;
+            color: #ccc;
+        }
+        .option:hover {
+            background-color: #ff4500;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(255, 69, 0, 0.5);
+        }
+        .option.selected {
+            background-color: #ff4500;
+            color: white;
+        }
+        .plan-display {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #333;
+            border-radius: 8px;
+            border: 1px solid #555;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: linear-gradient(135deg, #000, #333);
+            border-top: 3px solid #ff4500;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.5);
+        }
+        .button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #ccc;
+            font-size: 12px;
+            padding: 5px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 80px;
+        }
+        .button:hover, .button.active {
+            color: #ff4500;
+            background-color: rgba(255, 69, 0, 0.1);
+            transform: scale(1.05);
+        }   
+        .button i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        /* Responsive breakpoints */
+        @media (max-width: 768px) { /* Tablets and smaller */
+            .footer {
+                padding: 8px 0; /* Smaller padding for horizontal layout */
+            }
+            .button {
+                max-width: 60px; /* Smaller buttons */
+                padding: 6px;
+                font-size: 10px;
+            }
+            .button i {
+                font-size: 18px;
+            }
+            header h1 {
+                font-size: 24px;
+            }
+            .web-icon {
+                width: 40px;
+                height: 40px;
+            }
+            .profile-icon {
+                width: 40px;
+                height: 40px;
+            }
+            .profile-icon i {
+                font-size: 20px;
+            }
+            .content {
+                padding: 120px 10px 100px 10px; /* Adjusted bottom padding for smaller footer */
+            }
+            .section {
+                padding: 15px;
+                padding-right: 50px; /* Adjust for smaller screens */
+            }
+            .section h2 {
+                margin-right: 40px; /* Adjust margin */
+            }
+            .option {
+                flex: 1 1 100%;
+                padding: 15px;
+                font-size: 16px;
+            }
+            .calculate-button {
+                padding: 15px;
+                font-size: 18px;
+            }
+        }
+        @media (max-width: 480px) { /* Small phones */
+            .footer {
+                padding: 6px 0; /* Even smaller padding */
+            }
+            .button {
+                max-width: 50px; /* Smaller buttons */
+                padding: 4px;
+                font-size: 9px;
+            }
+            .button i {
+                font-size: 16px;
+            }
+            header h1 {
+                font-size: 20px;
+            }
+            .web-icon {
+                width: 35px;
+                height: 35px;
+            }
+            .profile-icon {
+                width: 35px;
+                height: 35px;
+            }
+            .profile-icon i {
+                font-size: 18px;
+            }
+            .content {
+                padding: 110px 5px 90px 5px; /* Adjusted bottom padding */
+            }
+            .section {
+                padding: 10px;
+                padding-right: 40px; /* Adjust for very small screens */
+            }
+            .section h2 {
+                margin-right: 30px; /* Adjust margin */
+            }
+            .option {
+                padding: 12px;
+                font-size: 14px;
+            }
+            .calculate-button {
+                padding: 12px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="web-icon">
+            <a href="techno.html"><img src="logo.png" alt="Gym Icon"></a>
+        </div>
+        <h1>Planner</h1>
+        <div class="profile-icon" onclick="window.location.href='contact.html'">
+            <i class="fas fa-user"></i>
+        </div>
+    </header>
+    <div class="content">
+        <div class="section bmi">
+            <h2>Calculate Your BMI</h2>
+            <div class="form-group">
+                <label for="weight">Weight (kg):</label>
+                <input type="number" id="weight" placeholder="e.g., 70">
+            </div>
+            <div class="form-group">
+                <label for="height">Height (cm):</label>
+                <input type="number" id="height" placeholder="e.g., 170">
+            </div>
+            <button class="calculate-button" onclick="calculateBMI()">Calculate BMI</button>
+            <div class="bmi-result" id="bmi-result" style="display: none;">
+                <p id="bmi-value"></p>
+                <p id="bmi-category"></p>
+            </div>
+        </div>
+        <div class="section workout-rec">
+            <h2>Recommended Workout Plan Based on BMI</h2>
+            <div class="plan-display" id="recommended-workout" style="display: none;">
+                <h3>Your Recommended Workout Plan</h3>
+                <p id="workout-recommendation"></p>
+            </div>
+        </div>
+        <div class="section meal-rec">
+            <h2>Recommended Meal Plan Based on BMI</h2>
+            <div class="plan-display" id="recommended-meal" style="display: none;">
+                <h3>Your Recommended Meal Plan</h3>
+                <p id="meal-recommendation"></p>
+            </div>
+        </div>
+        <div class="section workout-plans">
+            <h2>Choose Your Recommended Workout Plan</h2>
+            <div class="options" id="workout-options">
+                <div class="option" onclick="selectWorkout('beginner')">Beginner</div>
+                <div class="option" onclick="selectWorkout('intermediate')">Intermediate</div>
+                <div
+    class="option" onclick="selectWorkout('advanced')">Advanced</div>
+                <div class="option" onclick="selectWorkout('custom')">Custom</div>
+            </div>
+            <div class="plan-display" id="selected-workout-plan" style="display: none;">
+                <h3>Your Selected Workout Plan</h3>
+                <p id="workout-plan-details"></p>
+            </div>
+        </div>
+        <div class="section meal-plans">
+            <h2>Choose Your Recommended Meal Plan</h2>
+            <div class="options" id="meal-options">
+                <div class="option" onclick="selectMeal('weight-loss')">Weight Loss</div>
+                <div class="option" onclick="selectMeal('muscle-gain')">Muscle Gain</div>
+                <div class="option" onclick="selectMeal('maintenance')">Maintenance</div>
+                <div class="option" onclick="selectMeal('custom')">Custom</div>
+            </div>
+            <div class="plan-display" id="selected-meal-plan" style="display: none;">
+                <h3>Your Selected Meal Plan</h3>
+                <p id="meal-plan-details"></p>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <a href="techno.html" class="button">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="planner.html" class="button active">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Planner</span>
+        </a>
+        <a href="pass.html" class="button">
+            <i class="fas fa-id-card"></i>
+            <span>Pass</span>
+        </a>
+        <a href="contact.html" class="button">
+            <i class="fas fa-user-cog"></i>
+            <span>Settings</span>
+        </a>
+    </div>
+    <script>
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value) / 100; // Convert cm to meters
+
+            if (isNaN(weight) || isNaN(height) || height <= 0) {
+                alert('Please enter valid weight and height values.');
+                return;
+            }
+
+            const bmi = weight / (height * height);
+            let category = '';
+
+            if (bmi < 18.5) {
+                category = 'Underweight';
+            } else if (bmi < 24.9) {
+                category = 'Normal weight';
+            } else if (bmi < 29.9) {
+                category = 'Overweight';
+            } else {
+                category = 'Obesity';
+            }
+
+            document.getElementById('bmi-value').innerText = `Your BMI: ${bmi.toFixed(2)}`;
+            document.getElementById('bmi-category').innerText = `Category: ${category}`;
+            document.getElementById('bmi-result').style.display = 'block';
+
+            showRecommendations(category);
+        }
+
+        function showRecommendations(category) {
+            const workoutRec = document.getElementById('recommended-workout');
+            const mealRec = document.getElementById('recommended-meal');
+            const workoutText = document.getElementById('workout-recommendation');
+            const mealText = document.getElementById('meal-recommendation');
+
+            switch (category) {
+                case 'Underweight':
+                    workoutText.innerText = 'Focus on strength training with moderate cardio.';
+                    mealText.innerText = 'Increase calorie intake with protein-rich foods.';
+                    break;
+                case 'Normal weight':
+                    workoutText.innerText = 'Maintain a balanced routine of cardio and strength training.';
+                    mealText.innerText = 'Eat a balanced diet with a mix of macronutrients.';
+                    break;
+                case 'Overweight':
+                    workoutText.innerText = 'Incorporate more cardio and high-intensity interval training (HIIT).';
+                    mealText.innerText = 'Focus on portion control and reduce processed foods.';
+                    break;
+                case 'Obesity':
+                    workoutText.innerText = 'Start with low-impact cardio and gradually increase intensity.';
+                    mealText.innerText = 'Adopt a calorie-deficit diet rich in whole foods.';
+                    break;
+            }
+            workoutRec.style.display = 'block';
+            mealRec.style.display = 'block';
+        }
+        function selectWorkout(plan) {
+            const workoutPlanDetails = document.getElementById('workout-plan-details');
+            const selectedWorkoutPlan = document.getElementById('selected-workout-plan');
+
+            switch (plan) {
+                case 'beginner':
+                    workoutPlanDetails.innerText = 'A beginner workout plan focusing on basic exercises and gradual progression.';
+                    break;
+                case 'intermediate':
+                    workoutPlanDetails.innerText = 'An intermediate workout plan with increased intensity and variety.';
+                    break;
+                case 'advanced':
+                    workoutPlanDetails.innerText = 'An advanced workout plan for experienced individuals looking for a challenge.';
+                    break;
+                case 'custom':
+                    workoutPlanDetails.innerText = 'A customizable workout plan tailored to your specific needs and goals.';
+                    break;
+            }
+            selectedWorkoutPlan.style.display = 'block';
+        }
+        function selectMeal(plan) {
+            const mealPlanDetails = document.getElementById('meal-plan-details');
+            const selectedMealPlan = document.getElementById('selected-meal-plan');
+
+            switch (plan) {
+                case 'weight-loss':
+                    mealPlanDetails.innerText = 'A meal plan designed to help you lose weight through calorie control and balanced nutrition.';
+                    break;
+                case 'muscle-gain':
+                    mealPlanDetails.innerText = 'A meal plan focused on high protein intake to support muscle growth and recovery.';
+                    break;
+                case 'maintenance':
+                    mealPlanDetails.innerText = 'A balanced meal plan to maintain your current weight and health.';
+                    break;
+                case 'custom':
+                    mealPlanDetails.innerText = 'A customizable meal plan tailored to your dietary preferences and goals.';
+                    break;
+            }
+            selectedMealPlan.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

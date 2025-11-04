@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoMenLift Pass</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- For icons -->
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a1a, #333); /* Dark gym-like background */
+            color: #fff; /* White text for contrast */
+        }
+        header {
+            background: linear-gradient(135deg, #000, #333); /* Sleek black gradient */
+            color: #fff;
+            padding: 15px 20px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5); /* Stronger shadow for depth */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #ff4500; /* Orange accent like gym equipment */
+        }
+        .web-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff4500, #e63900); /* Fiery orange gradient */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 69, 0, 0.5);
+            flex-shrink: 0;
+            margin-right: 15px; /* Space between icon and title */
+            overflow: hidden; /* Ensure image fits within circle */
+        }
+        .web-icon:hover {
+            background: linear-gradient(135deg, #e63900, #cc3300);
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(255, 69, 0, 0.7);
+        }
+        .web-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensure image covers the circle without distortion */
+            border-radius: 50%; /* Make image circular */
+        }
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7); /* Bold shadow for gym vibe */
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .profile-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff4500, #e63900); /* Fiery orange gradient */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 69, 0, 0.5);
+        }
+        .profile-icon:hover {
+            background: linear-gradient(135deg, #e63900, #cc3300);
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(255, 69, 0, 0.7);
+        }
+        .profile-icon i {
+            font-size: 25px;
+            color: white;
+        }
+        .content {
+            flex: 1;
+            padding: 100px 20px 120px 20px;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section {
+            background: linear-gradient(135deg, #2a2a2a, #444); /* Dark metallic gradient */
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            border: 2px solid #ff4500; /* Orange border like gym equipment */
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.7);
+            border-color: #e63900; /* Darker orange on hover */
+        }
+        .section.benefits {
+            background: linear-gradient(135deg, #2a2a2a, #444);
+            border-left: 5px solid #ff4500;
+        }
+        .section.benefits::before {
+            content: '\f44b'; /* Dumbbell icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 40px;
+            color: #ff4500;
+            opacity: 0.5;
+            transform: rotate(15deg); /* Slight rotation for dynamic feel */
+        }
+        .section.basic {
+            background: linear-gradient(135deg, #2a2a2a, #444);
+            border-left: 5px solid #4caf50; /* Green for basic */
+        }
+        .section.basic::before {
+            content: '\f0e7'; /* Star icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 40px;
+            color: #4caf50;
+            opacity: 0.5;
+        }
+        .section.premium {
+            background: linear-gradient(135deg, #2a2a2a, #444);
+            border-left: 5px solid #ff9800; /* Gold for premium */
+        }
+        .section.premium::before {
+            content: '\f005'; /* Crown icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 40px;
+            color: #ff9800;
+            opacity: 0.5;
+        }
+        .section.elite {
+            background: linear-gradient(135deg, #2a2a2a, #444);
+            border-left: 5px solid #9c27b0; /* Purple for elite */
+        }
+        .section.elite::before {
+            content: '\f521'; /* Diamond icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 40px;
+            color: #9c27b0;
+            opacity: 0.5;
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+        .plan {
+            text-align: center;
+        }
+        .plan h3 {
+            color: #ff4500;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .plan .price {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+        .plan ul {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+        .plan li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #ccc;
+        }
+        .subscribe-button {
+            background: linear-gradient(135deg, #ff4500, #e63900);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 69, 0, 0.5);
+        }
+        .subscribe-button:hover {
+            background: linear-gradient(135deg, #e63900, #cc3300);
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(255, 69, 0, 0.7);
+        }
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+        }
+        .benefits-list li {
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #ccc;
+        }
+        .benefits-list i {
+            color: #ff4500;
+            margin-right: 10px;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: linear-gradient(135deg, #000, #333);
+            border-top: 3px solid #ff4500;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.5);
+        }
+        .button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #ccc;
+            font-size: 12px;
+            padding: 5px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 80px;
+        }
+        .button:hover, .button.active {
+            color: #ff4500;
+            background-color: rgba(255, 69, 0, 0.1);
+            transform: scale(1.05);
+        }
+        .button i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        /* Responsive breakpoints */
+        @media (max-width: 768px) {
+            .footer {
+                padding: 8px 0;
+            }
+            .button {
+                max-width: 60px;
+                padding: 6px;
+                font-size: 10px;
+            }
+            .button i {
+                font-size: 18px;
+            }
+            header h1 {
+                font-size: 24px;
+            }
+            .web-icon {
+                width: 40px;
+                height: 40px;
+            }
+            .profile-icon {
+                width: 40px;
+                height: 40px;
+            }
+            .profile-icon i {
+                font-size: 20px;
+            }
+            .content {
+                padding: 120px 10px 100px 10px;
+            }
+        }
+        @media (max-width: 480px) {
+            .footer {
+                padding: 6px 0;
+            }
+            .button {
+                max-width: 50px;
+                padding: 4px;
+                font-size: 9px;
+            }
+            .button i {
+                font-size: 16px;
+            }
+            header h1 {
+                font-size: 20px;
+            }
+            .web-icon {
+                width: 35px;
+                height: 35px;
+            }
+            .profile-icon {
+                width: 35px;
+                height: 35px;
+            }
+            .profile-icon i {
+                font-size: 18px;
+            }
+            .content {
+                padding: 110px 5px 90px 5px;
+            }
+            .section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="web-icon">
+            <a href="techno.html"><img src="logo.png" alt="Gym Icon"></a>
+        </div>
+        <h1>Pass</h1>
+        <div class="profile-icon" onclick="window.location.href='contact.html'">
+            <i class="fas fa-user"></i>
+        </div>
+    </header>
+    <div class="content">
+        <div class="section benefits">
+            <h2>Benefits of WoMenLift Web App</h2>
+            <ul class="benefits-list">
+                <li><i class="fas fa-dumbbell"></i> Personalized workout plans tailored to your fitness level and goals.</li>
+                <li><i class="fas fa-utensils"></i> Custom meal plans and nutrition tracking based on your BMI and preferences.</li>
+                <li><i class="fas fa-chart-line"></i> Progress tracking with detailed analytics and achievements.</li>
+                <li><i class="fas fa-users"></i> Community features to connect with fellow fitness enthusiasts.</li>
+                <li><i class="fas fa-calendar-alt"></i> Scheduling system for appointments with trainers and dietitians.</li>
+                <li><i class="fas fa-mobile-alt"></i> Mobile-first design for on-the-go access anytime, anywhere.</li>
+                <li><i class="fas fa-heart"></i> Motivational content, tips, and reminders to keep you engaged.</li>
+                <li><i class="fas fa-shield-alt"></i> Secure data handling and privacy protection.</li>
+            </ul>
+        </div>
+        <div class="section basic">
+            <h2>Basic Plan</h2>
+            <div class="plan">
+                <div class="price">$4.99/month</div>
+                <ul>
+                    <li>Access to basic workout plans</li>
+                    <li>Meal plan suggestions</li>
+                    <li>Progress tracking</li>
+                    <li>Community access</li>
+                </ul>
+                <button class="subscribe-button" onclick="subscribe('Basic')">Subscribe</button>
+            </div>
+        </div>
+        <div class="section premium">
+            <h2>Premium Plan</h2>
+            <div class="plan">
+                <div class="price">$9.99/month</div>
+                <ul>
+                    <li>All Basic features</li>
+                    <li>Personalized BMI-based plans</li>
+                    <li>Trainer and dietitian appointments</li>
+                    <li>Advanced analytics</li>
+                    <li>Ad-free experience</li>
+                </ul>
+                <button class="subscribe-button" onclick="subscribe('Premium')">Subscribe</button>
+            </div>
+        </div>
+        <div class="section elite">
+            <h2>Elite Plan</h2>
+            <div class="plan">
+                <div class="price">$14.99/month</div>
+                <ul>
+                    <li>All Premium features</li>
+                    <li>1-on-1 virtual coaching</li>
+                    <li>Exclusive content and challenges</li>
+                    <li>Priority support</li>
+                    <li>Custom branding options</li>
+                </ul>
+                <button class="subscribe-button" onclick="subscribe('Elite')">Subscribe</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <a href="techno.html" class="button">
+            <i class="fas fa-home"></i>
+            Home
+        </a>
+        <a href="planner.html" class="button">
+            <i class="fas fa-calendar-alt"></i>
+            Planner
+        </a>
+        <a href="pass.html" class="button active">
+            <i class="fas fa-id-card"></i>
+            Pass
+        </a>
+        <a href="contact.html" class="button">
+            <i class="fas fa-user-cog"></i>
+            Settings
+        </a>
+    </div>
+    <script>
+        function subscribe(plan) {
+            alert(`Thank you for subscribing to the ${plan} plan! Your subscription will start soon.`);
+            // In a real app, this would integrate with a payment system
+        }
+
+        // Function to set active footer link based on current page
+        function setActiveFooterLink() {
+            const currentPath = window.location.pathname;
+            const buttons = document.querySelectorAll('.footer .button');
+            buttons.forEach(button => button.classList.remove('active'));
+
+            if (currentPath.includes('techno.html') || currentPath === '/' || currentPath.endsWith('/')) {
+                document.querySelector('.footer .button[href="techno.html"]').classList.add('active');
+            } else if (currentPath.includes('planner.html')) {
+                document.querySelector('.footer .button[href="planner.html"]').classList.add('active');
+            } else if (currentPath.includes('pass.html')) {
+                document.querySelector('.footer .button[href="pass.html"]').classList.add('active');
+            } else if (currentPath.includes('contact.html')) {
+                document.querySelector('.footer .button[href="contact.html"]').classList.add('active');
+            }
+        }
+
+        // Run on page load
+        window.addEventListener('load', setActiveFooterLink);
+    </script>
+</body>
+</html>

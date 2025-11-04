@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoMenLift</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- For icons -->
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif; /* Modern, clean font */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a1a, #333); /* Dark gym-like background */
+            color: #fff; /* White text for contrast */
+        }
+        header {
+            background: linear-gradient(135deg, #000, #333); /* Sleek black gradient */
+            color: #fff;
+            padding: 15px 20px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5); /* Stronger shadow for depth */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #ff4500; /* Orange accent like gym equipment */
+        }
+        .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%; /* Makes it circular */
+            object-fit: cover; /* Ensures the image fits within the circle */
+            margin-right: 15px; /* Space between logo and title */
+            border: 2px solid #ff4500; /* Orange border to match theme */
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        .logo:hover {
+            transform: scale(1.1);
+            border-color: #e63900; /* Darker orange on hover */
+        }
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+            text-transform: uppercase; /* Bold, uppercase for gym vibe */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            flex: 1; /* Allows title to take available space */
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .profile-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff4500, #e63900); /* Fiery orange gradient */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 69, 0, 0.5);
+            flex-shrink: 0;
+        }
+        .profile-icon:hover {
+            background: linear-gradient(135deg, #e63900, #cc3300);
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(255, 69, 0, 0.7);
+        }
+        .profile-icon i {
+            font-size: 25px;
+            color: white;
+        }
+        .content {
+            flex: 1;
+            padding: 100px 20px 120px 20px; /* Adjusted for header and footer */
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .post {
+            background: linear-gradient(135deg, #2a2a2a, #444); /* Dark metallic gradient */
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            border: 2px solid #ff4500; /* Orange border like gym equipment */
+            padding: 20px; /* Padding inside each post box */
+            margin-bottom: 20px; /* Spacing between post boxes */
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.7);
+            border-color: #e63900; /* Darker orange on hover */
+        }
+        .post:last-child {
+            margin-bottom: 0; /* No margin on the last post */
+        }
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ccc;
+            margin-right: 15px;
+            border: 2px solid #ff4500; /* Orange border for gym theme */
+        }
+        .post-info h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+        .post-info p {
+            margin: 0;
+            color: #ccc;
+            font-size: 14px;
+        }
+        .post-content {
+            margin-bottom: 15px;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #e0e0e0;
+        }
+        .post-image {
+            width: 100%;
+            max-height: 400px; /* Increased from 300px to make images a little bigger */
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #555;
+        }
+        .interactions {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #ccc;
+            font-weight: bold;
+        }
+        .interactions span {
+            cursor: pointer;
+            transition: all 0.3s ease; /* Smooth transition for color and scale */
+            padding: 5px;
+            border-radius: 4px;
+        }
+        .interactions span.clicked {
+            color: #ff4500; /* Orange accent on click */
+            transform: scale(1.1); /* Slight scale up */
+            background-color: #333; /* Dark background */
+        }
+        .footer {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: linear-gradient(135deg, #000, #333); /* Dark gradient */
+            border-top: 3px solid #ff4500; /* Orange border */
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.5);
+        }
+        .button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #ccc;
+            font-size: 12px;
+            padding: 5px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 80px;
+        }
+        .button:hover, .button.active {
+            color: #ff4500; /* Orange accent for gym energy */
+            background-color: rgba(255, 69, 0, 0.1);
+            transform: scale(1.05);
+        }
+        .button i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        /* Responsive breakpoints */
+        @media (max-width: 768px) { /* Tablets like iPads */
+            .footer {
+                padding: 8px 0; /* Smaller padding for horizontal layout */
+            }
+            .button {
+                max-width: 60px; /* Smaller buttons */
+                padding: 6px;
+                font-size: 10px;
+            }
+            .button i {
+                font-size: 18px;
+            }
+            header h1 {
+                font-size: 24px;
+            }
+            .logo {
+                width: 40px;
+                height: 40px;
+                margin-right: 10px; /* Adjust margin for smaller screens */
+            }
+            .profile-icon {
+                width: 40px;
+                height: 40px;
+            }
+            .profile-icon i {
+                font-size: 20px;
+            }
+            .content {
+                padding: 120px 10px 100px 10px; /* Adjusted bottom padding for smaller footer */
+            }
+            .post {
+                padding: 15px; /* Less padding on tablets */
+                margin-bottom: 15px; /* Less spacing */
+            }
+            .post-image {
+                max-height: 350px; /* Slightly smaller on tablets for better fit */
+            }
+        }
+        @media (max-width: 480px) { /* Small phones */
+            .footer {
+                padding: 6px 0; /* Even smaller padding */
+            }
+            .button {
+                max-width: 50px; /* Smaller buttons */
+                padding: 4px;
+                font-size: 9px;
+            }
+            .button i {
+                font-size: 16px;
+            }
+            header h1 {
+                font-size: 20px;
+            }
+            .logo {
+                width: 35px;
+                height: 35px;
+                margin-right: 8px; /* Further adjust margin */
+            }
+            .profile-icon {
+                width: 35px;
+                height: 35px;
+            }
+            .profile-icon i {
+                font-size: 18px;
+            }
+            .content {
+                padding: 110px 5px 90px 5px; /* Adjusted bottom padding */
+            }
+            .avatar {
+                width: 45px;
+                height: 45px;
+            }
+            .post-info h3 {
+                font-size: 16px;
+            }
+            .post-info p {
+                font-size: 13px;
+            }
+            .post {
+                padding: 10px; /* Even less padding on phones */
+                margin-bottom: 10px; /* Less spacing for compactness */
+            }
+            .post-image {
+                max-height: 300px; /* Smaller on phones to prevent overflow */
+            }
+        }
+        @media (min-width: 769px) { /* Laptops and larger screens */
+            .logo {
+                width: 50px;
+                height: 50px;
+            }
+            header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="logo.png" alt="WomenLift Logo" class="logo">
+        <h1>WoMenLift</h1> 
+        <div class="profile-icon" onclick="window.location.href='contact.html'">
+            <i class="fas fa-user"></i>
+        </div>
+    </header>
+    <div class="content">
+        <div class="feed">
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar"></div>
+                    <div class="post-info">
+                        <h3>Alex Runner</h3>
+                        <p>2 hours ago</p>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Crushed my cardio session today! Feeling energized. 💪 #GymLife</p>
+                </div>
+                <img src="https://via.placeholder.com/500x400?text=Gym+Workout" alt="Gym Workout" class="post-image">
+                <div class="interactions">
+                    <span onclick="handleLike(this, 0)">👍 25 Likes</span>
+                    <span onclick="handleInteraction(this, 0)">💬 7 Comments</span>
+                    <span onclick="handleInteraction(this, 0)">🔗 Share</span>
+                </div>
+            </div>
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar"></div>
+                    <div class="post-info">
+                        <h3>Jordan Lifter</h3>
+                        <p>5 hours ago</p>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>New PR on deadlifts! Strength training pays off. 🏋️‍♂️</p>
+                </div>
+                <img src="https://via.placeholder.com/500x400?text=Deadlift+PR" alt="Deadlift PR" class="post-image">
+                <div class="interactions">
+                    <span onclick="handleLike(this, 1)">👍 50 Likes</span>
+                    <span onclick="handleInteraction(this, 1)">💬 12 Comments</span>
+                    <span onclick="handleInteraction(this, 1)">🔗 Share</span>
+                </div>
+            </div>
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar"></div>
+                    <div class="post-info">
+                        <h3>Taylor Yoga</h3>
+                        <p>1 day ago</p>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Yoga session in the park. Balance and peace. 🧘‍♀️</p>
+                </div>
+                <img src="https://via.placeholder.com/500x400?text=Yoga+Session" alt="Yoga Session" class="post-image">
+                <div class="interactions">
+                    <span onclick="handleLike(this, 2)">👍 35 Likes</span>
+                    <span onclick="handleInteraction(this, 2)">💬 9 Comments</span>
+                    <span onclick="handleInteraction(this, 2)">🔗 Share</span>
+                </div>
+            </div>
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar"></div>
+                    <div class="post-info">
+                        <h3>Casey Boxer</h3>
+                        <p>2 days ago</p>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Boxing class was intense! Sweat and gains. 🥊</p>
+                </div>
+                <img src="https://via.placeholder.com/500x400?text=Boxing+Class" alt="Boxing Class" class="post-image">
+                <div class="interactions">
+                    <span onclick="handleLike(this, 3)">👍 40 Likes</span>
+                    <span onclick="handleInteraction(this, 3)">💬 10 Comments</span>
+                    <span onclick="handleInteraction(this, 3)">🔗 Share</span>
+                </div>
+            </div>
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar"></div>
+                    <div class="post-info">
+                        <h3>Morgan Swimmer</h3>
+                        <p>3 days ago</p>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Swim laps for 30 minutes. Best way to cool down. 🏊‍♂️</p>
+                </div>
+                <img src="https://via.placeholder.com/500x400?text=Swimming+Laps" alt="Swimming Laps" class="post-image">
+                <div class="interactions">
+                    <span onclick="handleLike(this, 4)">👍 30 Likes</span>
+                    <span onclick="handleInteraction(this, 4)">💬 6 Comments</span>
+                    <span onclick="handleInteraction(this, 4)">🔗 Share</span>
+                </div>
+            </div>
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar"></div>
+                    <div class="post-info">
+                        <h3>Riley Crossfit</h3>
+                        <p>4 days ago</p>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>CrossFit WOD today: Burpees and pull-ups. Tough but rewarding! 🔥</p>
+                </div>
+                <img src="https://via.placeholder.com/500x400?text=CrossFit+WOD" alt="CrossFit WOD" class="post-image">
+                <div class="interactions">
+                    <span onclick="handleLike(this, 5)">👍 55 Likes</span>
+                    <span onclick="handleInteraction(this, 5)">💬 15 Comments</span>
+                    <span onclick="handleInteraction(this, 5)">🔗 Share</span>
+                </div>
+            </div>
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar"></div>
+                    <div class="post-info">
+                        <h3>Jamie Pilates</h3>
+                        <p>5 days ago</p>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Pilates for core strength. Feeling flexible and strong. 🤸‍♀️</p>
+                </div>
+                <img src="https://via.placeholder.com/500x400?text=Pilates+Class" alt="Pilates Class" class="post-image">
+                <div class="interactions">
+                    <span onclick="handleLike(this, 6)">👍 28 Likes</span>
+                    <span onclick="handleInteraction(this, 6)">💬 8 Comments</span>
+                    <span onclick="handleInteraction(this, 6)">🔗 Share</span>
+                </div>
+            </div>
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar"></div>
+                    <div class="post-info">
+                        <h3>Pat Runner</h3>
+                        <p>1 week ago</p>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Marathon training update: 10 miles run. Halfway there! 🏃‍♂️</p>
+                </div>
+                <img src="https://via.placeholder.com/500x400?text=Marathon+Training" alt="Marathon Training" class="post-image">
+                <div class="interactions">
+                    <span onclick="handleLike(this, 7)">👍 45 Likes</span>
+                    <span onclick="handleInteraction(this, 7)">💬 11 Comments</span>
+                    <span onclick="handleInteraction(this, 7)">🔗 Share</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <a href="techno.html" class="button active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="planner.html" class="button">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Planner</span>
+        </a>
+        <a href="pass.html" class="button">
+            <i class="fas fa-id-card"></i>
+            <span>Pass</span>
+        </a>
+        <a href="contact.html" class="button">
+            <i class="fas fa-user-cog"></i>
+            <span>Settings</span>
+        </a>
+    </div>
+    <script>
+        const likedPosts = {};
+
+        function handleLike(element, postId) {
+            if (likedPosts[postId]) {
+                // Already liked, so unlike
+                likedPosts[postId] = false;
+                element.classList.remove('clicked');
+                let currentLikes = parseInt(element.innerText.split(' ')[1]);
+                element.innerText = `👍 ${currentLikes - 1} Likes`;
+            } else {
+                // Not liked yet, so like
+                likedPosts[postId] = true;
+                element.classList.add('clicked');
+                let currentLikes = parseInt(element.innerText.split(' ')[1]);
+                element.innerText = `👍 ${currentLikes + 1} Likes`;
+            }
+        }
+
+        function handleInteraction(element, postId) {
+            alert('This feature is coming soon!');
+        }
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+        function signOut() {
+            alert('Signing out...');
+            window.location.href = 'login.html';
+        }
+        function saveSettings() {
+            alert('Settings saved!');
+            // Here you would typically save the settings to a server or local storage
+        }
+        window.onload = function() {
+            // Any initialization code can go here
+        }
+        window.onunload = function() {
+            // Any cleanup code can go here
+        }
+        window.onresize = function() {
+            // Handle responsive adjustments if needed
+        }
+        window.onscroll = function() {
+            // Handle any scroll-based interactions if needed
+        }
+        window.onbeforeunload = function() {
+            // Prompt user if they have unsaved changes
+            return null; // Return a string to prompt the user
+        }
+        window.onerror = function(message, source, lineno, colno, error) {
+            console.error('Error occurred: ' + message);
+            return false; // Let the error propagate
+        }
+        window.onfocus = function() {
+            console.log('Window focused');
+        };
+        window.onblur = function() {
+            console.log('Window lost focus');
+        };
+        window.oncontextmenu = function(event) {
+            event.preventDefault(); // Disable right-click context menu
+            return false;
+        };
+        window.ondragover = function(event) {
+            event.preventDefault(); // Allow drag over
+        };
+        window.ondrop = function(event) {
+            event.preventDefault(); // Handle file drop if needed
+        };
+        window.onkeydown = function(event) {
+            // Handle keyboard shortcuts if needed
+        };
+        window.onkeyup = function(event) {
+            // Handle key release actions if needed
+        };
+        window.onmousewheel = function(event) {
+            // Handle mouse wheel actions if needed
+        };
+        window.ontouchstart = function(event) {
+            // Handle touch start actions if needed
+        };
+        window.ontouchend = function(event) {
+            // Handle touch end actions if needed
+        };
+        window.ontouchmove = function(event) {
+            // Handle touch move actions if needed
+        };
+    </script>
+</body>
+</html>
